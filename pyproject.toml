@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ngram-transfer"
+version = "0.1.0"
+description = "Transfer Learning with N-gram Memory"
+requires-python = ">=3.12"
+dependencies = [
+  "torch>=2.4",
+  "transformers>=5.0",
+  "peft>=0.17",
+  "datasets>=4.0",
+  "huggingface_hub>=1.7.1",
+  "tokenizers>=0.23.1",
+  "scikit-learn>=1.4",
+  "numpy>=2.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=9.2",
+  "ruff>=0.17.7",
+  "pydoclint>=0.12",
+  "ty>=1.4",
+  "interrogate>=1.7",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "D", "I", "B", "UP", "C90", "PLR0915"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pydoclint]
+style = "google"
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-yield-types = false
+skip-checking-short-docstrings = false
+check-class-attributes = false
+allow-init-docstring = true
+
+[tool.interrogate]
+fail-under = 100
+verbose = 2
+omit-covered-files = true
+
+[tool.ty.src]
+include = ["src", "scripts", "tests"]

@@ -1,0 +1,11 @@
+# macOS metadata
+.DS_Store
+
+# Python / experiments
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+runs/
+logs/
+data/
